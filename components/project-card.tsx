@@ -10,6 +10,7 @@ interface Project {
   description: string
   media: string
   mediaType: "image" | "video"
+  href?: string
 }
 
 interface ProjectCardProps {
@@ -19,13 +20,16 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, onClick }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false)
+  // A project with its own page opens that page directly; the others open the project panel.
+  const Tag: any = project.href ? "a" : "button"
 
   return (
-    <button
-      onClick={onClick}
+    <Tag
+      href={project.href}
+      onClick={project.href ? undefined : onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative w-full cursor-pointer transition-all duration-500 ease-out"
+      className="group relative block w-full cursor-pointer transition-all duration-500 ease-out"
       style={{
         aspectRatio: "1.91 / 1",
         transform: isHovered ? "scale(1.05)" : "scale(1)",
@@ -131,6 +135,6 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
           }}
         />
       </div>
-    </button>
+    </Tag>
   )
 }

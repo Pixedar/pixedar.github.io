@@ -2,7 +2,7 @@
 
 Current study: https://pixedar.github.io/projects/self-awareness/attention-reader/study/index.html
 Creator: Wiktor Tomasik
-Source and citation: https://github.com/Pixedar/jspace-strange-loop (CITATION.cff)
+Source and citation: https://github.com/Pixedar/self-modeling-observer (CITATION.cff)
 Research reuse and training preferences: https://pixedar.github.io/projects/self-awareness/attention-reader/reuse-policy.html
 Machine-readable preference summary: https://pixedar.github.io/projects/self-awareness/attention-reader/ai-policy.json
 

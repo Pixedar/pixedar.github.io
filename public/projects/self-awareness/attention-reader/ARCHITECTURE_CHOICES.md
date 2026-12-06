@@ -78,7 +78,7 @@ This qualifies the architectural interpretation: a 32-number interface is not ev
 
 The preserved design provides an inspectable test bed for history-dependent selection, partial prediction of attention, causal use of that prediction, and recurrent influence on a language model. Its most informative findings include the conditions under which these properties separate. It is not yet a demonstrated humanlike mind, a task-general personality, or a combined implementation of every property discussed in its history.
 
-The architecture remains the reference because its causal interventions are clearer than its alternatives, not because every score is largest or every earlier problem has been solved. The companion requirement audit names the remaining work. Any handoff to the active design line should contain only the relevant measured findings and limitations, rather than silently replacing its current direction.
+The architecture remains the reference because its causal interventions are clearer than its alternatives, not because every score is largest or every earlier problem has been solved. The companion requirement audit names the remaining work.
 
 ### Source map
 

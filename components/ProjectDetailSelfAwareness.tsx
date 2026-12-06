@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import StrangeLoopStudy from "./StrangeLoopStudy"
 import { useEffect, useMemo, useState } from "react"
 import { ExternalLink, Loader2 } from "lucide-react"
 
@@ -90,44 +89,21 @@ export function ProjectDetailSelfAwareness() {
   return (
     <div className="mt-2">
       <section id="internal-mirror" aria-labelledby="qwen-study-title" className="space-y-4 pb-8">
-        <p className="text-sm font-medium text-neutral-600">Wiktor Tomasik · <time dateTime="2026-11-08">4–8 November 2026</time></p>
-        <h2 id="qwen-study-title" className="text-2xl md:text-3xl font-semibold text-neutral-900">
-          Strange Loops in Qwen
+        <h2 id="qwen-study-title" className="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900">
+          When a language model looks inward
         </h2>
-        <p className="text-lg leading-relaxed text-neutral-700">
-          After reading a grief letter, Qwen asked an instrument to link “explorer” with “discovery.”
-          The instrument later returned “strangers.” Qwen watched for that word, tried to steer it, and
-          used it to describe itself. I traced how its earlier actions helped put the word there.
+        <p className="max-w-3xl text-lg leading-relaxed text-neutral-700">
+          Qwen can learn to read traces of its own computation. Can it also discover how its history
+          shapes what the same event means? Follow the experiments from a learned habit of attention
+          to a slammed door that two histories explain in different ways.
         </p>
-        <p className="text-neutral-700">
-          The study follows that case through controlled experiments. A heading can keep words out of the next
-          paragraph, an outside word can become Qwen’s next intervention, and a correct forecast can sit apart
-          from the choice it should inform.
-        </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-neutral-900">
-          <a className="font-semibold underline underline-offset-4" href="/projects/self-awareness/internal-mirror/">Read the study from the beginning</a>
-          <a className="underline underline-offset-4" href="https://github.com/Pixedar/qwen-strange-loops">Source and evidence</a>
+        <a className="inline-flex items-center gap-2 rounded-md bg-neutral-900 px-5 py-3 font-semibold text-white hover:bg-neutral-700" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/self-awareness/internal-mirror/`}>
+          Read the research article <span aria-hidden="true">→</span>
+        </a>
+        <div id="external-attention-reader" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-700">
+          <a className="underline underline-offset-4" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/self-awareness/attention-reader/study/index.html`}>Early attention-reader study</a>
+          <a className="underline underline-offset-4" href="https://github.com/Pixedar/inward-cognition">Source and evidence</a>
         </div>
-      </section>
-
-      <section aria-labelledby="self-model-paths" className="my-8 space-y-4 border-y border-neutral-400 py-8">
-        <h2 id="self-model-paths" className="text-2xl md:text-3xl font-semibold text-neutral-900">
-          Two ways to feed a measurement back into a model
-        </h2>
-        <p className="text-neutral-700">
-          In the study above, Qwen can act on words decoded from its own activity. In the earlier J-space study,
-          a small reader predicts what its next selection will emphasize. That prediction goes directly into
-          its attention rule. Copies developed different selection habits even when their compact pictures
-          mostly followed the same text.
-        </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-neutral-900">
-          <a className="underline underline-offset-4" href="/projects/self-awareness/internal-mirror/#compare">Compare what each route changes</a>
-          <a className="underline underline-offset-4" href="#external-attention-reader">Explore the original external reader below</a>
-        </div>
-      </section>
-
-      <section id="external-attention-reader" aria-label="External attention reader" className="mb-12">
-        <StrangeLoopStudy />
       </section>
 
       <div className="flex items-end justify-between gap-4 mb-6">

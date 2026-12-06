@@ -13,7 +13,7 @@ tags:
 
 **Wiktor Tomasik · 2026-11-01**
 
-[Code and report](https://github.com/Pixedar/jspace-strange-loop) · [Public explorer](https://pixedar.github.io/projects/self-awareness/attention-reader/explorer/index.html) · [Evidence dataset](https://huggingface.co/datasets/Pixedar/jspace-strange-loop)
+[Code and report](https://github.com/Pixedar/self-modeling-observer) · [Public explorer](https://pixedar.github.io/projects/self-awareness/attention-reader/explorer/index.html) · [Evidence dataset](https://huggingface.co/datasets/Pixedar/jspace-strange-loop-evidence)
 
 This is one small reader and its online state, attached to a frozen Qwen3-8B backbone. It is a research mechanism for investigating how history changes selection, how a prediction of attention can influence attention, and what those internal differences do—or do not—carry into generated behavior.
 

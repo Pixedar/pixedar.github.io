@@ -36,7 +36,7 @@ Wiktor Tomasik · measurements: 1 November 2026 · publication updated: 2026-11-
 
 - [Public interactive explorer](https://pixedar.github.io/projects/self-awareness/attention-reader/explorer/index.html)
 - [Reader model](https://huggingface.co/Pixedar/jspace-strange-loop)
-- [Numerical evidence](https://huggingface.co/datasets/Pixedar/jspace-strange-loop)
+- [Numerical evidence](https://huggingface.co/datasets/Pixedar/jspace-strange-loop-evidence)
 - [Companion Space](https://huggingface.co/spaces/Pixedar/strange-loop-in-j-space)
 
 GitHub and the three Hugging Face repositories are private at the owner's request at publication time; the website is public. External corpus passages are omitted from this explorer. Authored situations, generated responses and numerical measurements remain inspectable. Numerical histories retain their original provenance. See [license scope](LICENSING.md), [third-party sources](THIRD_PARTY_NOTICES.md), and [publication notes](PUBLICATION_NOTES.md).

@@ -2,7 +2,7 @@
 
 Wiktor Tomasik · measurements: 1 November 2026 · publication updated: 2026-11-01T23:52:27+01:00
 
-This edition contains one selected reader checkpoint, a portable recorded demo, research explanations, figures and compact measurements. The GitHub repository and Hugging Face model, dataset and Space are private at release time. The personal website hosts the public, sanitized explorer. Repository visibility can change independently; the measurements and their dates do not.
+This edition contains one selected reader checkpoint, a portable recorded demo, research explanations, figures and compact measurements. The GitHub repository, the Hugging Face model, evidence dataset and Space, and the explorer on the personal website are public. The explorer omits the external corpus passages. Repository visibility can change independently; the measurements and their dates do not.
 
 Software, the interactive viewer and compact reader weights are licensed AGPL-3.0-only. New author-owned reports, figures and numerical observations are CC BY-SA 4.0. Earlier releases retain their original licenses. Upstream model weights are not bundled. See LICENSING.md and THIRD_PARTY_NOTICES.md.
 

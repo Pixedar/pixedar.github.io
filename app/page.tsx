@@ -28,11 +28,12 @@ const projects = [
   {
     id: 3,
     title: "The Mind in the Mirror: Self-Models",
-    shortDescription: "Strange Loops in Qwen and the original J-space attention reader",
+    shortDescription: "Can a language model investigate its own way of seeing?",
     description:
-      "What happens when Qwen can act on a measurement of its own activity? The study follows the word “strangers” from a readout to Qwen’s next intervention, then compares that route with an external reader that puts its forecast directly into its attention rule.",
+      "A language model can read its own words. What changes when it can act on the activity that made those words possible?",
     media: "/images/75-20-281-29.png",
     mediaType: "image" as const,
+    href: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/self-awareness/internal-mirror/`,
   },
   {
     id: 4,
