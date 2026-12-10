@@ -174,3 +174,26 @@ footer {padding:1.5rem 0 2.8rem;border-top:1px solid var(--hair);display:flex;al
  .series-body {margin-top:.9rem}
 }
 @media print {.series {display:none}}
+/* "From neural activity to meaning, and back": two separate experiments side by side. */
+.meaning-panel {margin:2rem 0;padding:1.35rem 1.5rem 1.2rem;border:1px solid var(--hair);border-radius:6px;background:#f0f1eb;font-family:var(--ui)}
+.meaning-panel .mp-title {margin:0 0 1rem;text-align:center;font:600 1.12rem/1.35 var(--ui);color:#293a32}
+.meaning-panel .mp-kicker {margin:0 0 .7rem;font:400 .86rem/1.4 var(--ui);color:var(--muted)}
+.mp-steps {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;list-style:none;margin:0 0 1.1rem;padding:0 0 1.1rem;border-bottom:1px solid var(--hair)}
+.mp-steps li {position:relative;display:grid;justify-items:center;align-content:start;gap:.45rem;text-align:center;font:400 .88rem/1.4 var(--ui);color:#2b322d}
+.mp-steps li + li::before {content:"→";position:absolute;left:-.85rem;top:.6rem;color:var(--muted)}
+.mp-icon {display:grid;place-items:center;height:2.9rem}
+.mp-icon svg {height:2.6rem;width:auto}
+.mp-word {font:600 1.35rem/1 var(--ui);color:#006957;letter-spacing:.01em}
+.mp-pair {display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.mp-pair figure {margin:0;display:grid;gap:.55rem}
+.mp-pair img {width:100%;height:auto;display:block;border-radius:8px;border:1px solid #dcddd4}
+.mp-pair figcaption {display:grid;gap:.1rem;text-align:center}
+.mp-pair figcaption b {font:600 1rem/1.35 var(--ui);color:#20231f}
+.mp-pair figcaption b.mp-rust {color:#9d401d}
+.mp-pair figcaption span {font:400 .8rem/1.4 var(--ui);color:var(--muted)}
+.meaning-panel .mp-note {margin:.9rem 0 0;font:400 .84rem/1.5 var(--ui);color:var(--muted)}
+@media (max-width:560px){
+ .mp-steps {grid-template-columns:1fr;gap:.9rem}
+ .mp-steps li + li::before {content:"↓";position:static;margin-bottom:-.2rem}
+ .mp-pair {grid-template-columns:1fr}
+}
