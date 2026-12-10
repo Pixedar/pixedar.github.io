@@ -135,6 +135,8 @@ footer {padding:1.5rem 0 2.8rem;border-top:1px solid var(--hair);display:flex;al
 .transfers div {display:grid;grid-template-columns:1.04fr 1.3fr;border-top:1px solid var(--hair);gap:.6rem;padding:.45rem 0}
 .transfers dt {font-weight:600}.transfers dd{margin:0}.prefix code {display:block;font:400 .84rem/1.5 monospace;padding:.55rem 0}
 
+/* The opening figure may use the free space to the right of the text column on wide screens. */
+@media (min-width:1300px){.paper-figure.wide-figure {margin-right:-10rem}}
 .paper-figure picture {display:block;width:100%}.paper-figure picture img {width:100%;height:auto}
 
 /* The original 2024 series in the hero: beside the artwork on very wide screens, a row below it on other desktops,
@@ -143,7 +145,8 @@ footer {padding:1.5rem 0 2.8rem;border-top:1px solid var(--hair);display:flex;al
 .series summary {display:none}
 .series-kicker {margin:0 0 .3rem;color:#d9c1ac;font:600 .74rem/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase}
 .series-title {margin:0;color:#f7f6ef;font:400 1.45rem/1.2 var(--display);letter-spacing:-.02em}
-.series-note {margin:.55rem 0 .7rem;color:#c0c5ba;font:400 .88rem/1.5 var(--ui)}
+.series-note {margin:.6rem 0 .8rem;color:#e4e5dc;font:400 .98rem/1.55 var(--ui)}
+.series-note strong {color:#f2dcc6;font-weight:600}
 .series-more {color:#d9c1ac;font:500 .82rem/1.4 var(--ui)}
 .series-more:hover {color:#fff}
 .series-list {list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
