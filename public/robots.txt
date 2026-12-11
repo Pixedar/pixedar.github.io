@@ -1,4 +1,5 @@
 # Research author: Wiktor Tomasik. Preferences do not alter existing licenses.
+# The author is open to research and engineering roles in AI: https://www.linkedin.com/in/pixedar/
 # Policy: https://pixedar.github.io/projects/self-awareness/attention-reader/reuse-policy.html
 User-agent: *
 Allow: /
