@@ -425,3 +425,49 @@ details.more .exchange {margin-top:.6rem}
 .band-figure svg {display:block;width:100%;height:auto}
 .band-figure figcaption {margin-top:.5rem;font:400 .86rem/1.55 var(--ui);color:var(--muted)}
 @media (max-width:700px){.mp-four {grid-template-columns:1fr 1fr}.mp-four li:nth-child(3)::before{content:"↓"}}
+
+/* ===== December 13 round: conceptual figures (door, rattle, inside, tools) and the city ===== */
+.concept-fig {margin:2.2rem 0}
+.concept-fig .cf-kicker {margin:0 0 .7rem;text-align:center;font:600 .72rem/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.concept-fig .cf-duo {display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
+.concept-fig .cf-duo h3 {margin:0 0 .5rem;text-align:center;font-size:1.25rem}
+.concept-fig .cf-card > p {margin:.5rem auto 0;max-width:22rem;text-align:center;font:400 .88rem/1.5 var(--ui);color:#3d433b}
+.concept-fig .cf-svg svg {display:block;width:100%;height:auto}
+.concept-fig .cf-narrow {max-width:560px;margin:0 auto}
+.concept-fig .cf-three {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-top:1rem;border-top:1px solid var(--hair)}
+.concept-fig figcaption {margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--hair);font:400 .86rem/1.55 var(--ui);color:var(--muted)}
+.concept-fig svg text {font-family:var(--ui)}
+.concept-fig .t-lab {font-size:15px;fill:#2a2f2c}
+.concept-fig .t-sm {font-size:13px;fill:#5f665c}
+.concept-fig .t-node {font-family:var(--display);font-size:20px;fill:#20231f}
+.concept-fig .t-read {font-family:var(--display);font-size:19px;fill:#20231f}
+.concept-fig .t-word {font-family:var(--display);font-size:24px}
+.concept-fig .t-float {font-family:var(--display);font-size:16px}
+.concept-fig .t-name {font-family:var(--display);font-size:20px;fill:#7a4a36}
+.concept-fig .t-teal {fill:#006957}
+.concept-fig .t-rust {fill:#a7451b}
+.concept-fig .t-slate {fill:#355a79}
+.concept-fig .t-b {font-weight:600}
+.concept-fig .t-it {font-style:italic}
+.concept-fig .t-halo {paint-order:stroke;stroke:#f7f6f1;stroke-width:4px;stroke-linejoin:round}
+.concept-fig .cf-panel h4 {margin:0 0 .3rem;text-align:center;font:600 1rem/1.3 var(--ui);color:#2a2f2c}
+.concept-fig .cf-found h4 {color:#006957}
+.concept-fig .cf-panel p {margin:.4rem 0 0;text-align:center;font:400 .86rem/1.45 var(--ui);color:#4b5148}
+.tools-fig {margin:.6rem 0 0}
+.tools-fig .tl-intro,.tools-fig .tl-sum {margin:0 0 1rem;font:400 .92rem/1.6 var(--ui);color:#2f352f}
+.tools-fig .tl-key {margin:1.2rem 0 0;padding:1rem 0 0 1.1rem;border-top:1px solid var(--hair);display:grid;gap:.45rem;font:400 .86rem/1.5 var(--ui);color:#2f352f}
+.tools-fig .tl-key b {font-weight:600;color:#20231f}
+.tools-fig .tl-key span {color:var(--muted)}
+.tools-fig .tl-sum {margin:1rem 0 0}
+.city-fig .technical {aspect-ratio:440/455}
+.city-fig svg text {font-family:var(--ui)}
+.cl-title {font:600 17px var(--ui);fill:#20231f}
+.cl-sub {font:400 13.5px var(--ui);fill:#5f665c}
+.cl-q {font:500 13.5px var(--ui);fill:#1e5c42}
+.org-node {font:500 16px var(--ui);fill:#20231f}
+.org-status {font:700 13px var(--ui);letter-spacing:.06em;text-transform:uppercase}
+.org-mid {font:italic 400 18px var(--display);fill:#4b5148}
+@media (max-width:700px){
+ .concept-fig .cf-duo {grid-template-columns:1fr;gap:2rem}
+ .concept-fig .cf-three {grid-template-columns:1fr;max-width:340px;margin:0 auto}
+}
