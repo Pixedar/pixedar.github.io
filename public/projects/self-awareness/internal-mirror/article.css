@@ -471,3 +471,7 @@ details.more .exchange {margin-top:.6rem}
  .concept-fig .cf-duo {grid-template-columns:1fr;gap:2rem}
  .concept-fig .cf-three {grid-template-columns:1fr;max-width:340px;margin:0 auto}
 }
+@media (min-width:1300px){.paper-figure.wide-figure {margin-right:-4rem}}
+
+.prose .sub-kicker {margin:2.3rem 0 .15rem;font-size:.7rem;letter-spacing:.12em;opacity:.85}
+.prose .sub-kicker + h3 {margin-top:0}
