@@ -476,7 +476,7 @@ details.more .exchange {margin-top:.6rem}
 .prose .sub-kicker {margin:2.3rem 0 .15rem;font-size:.7rem;letter-spacing:.12em;opacity:.85}
 .prose .sub-kicker + h3 {margin-top:0}
 
-.hero-copy .reading-note {max-width:36rem;margin:.9rem 0 0;font:400 .9rem/1.55 var(--ui);color:#c3c7bf}
+.hero-copy .reading-note {max-width:36rem;margin:.9rem 0 0;font:400 .9rem/1.55 var(--ui);color:#e6cfb5}
 .hero-copy .reading-note a {color:inherit}
 
 .tools-glance .tg-tiles {list-style:none;margin:0;padding:1.1rem 0 0;border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem 1.4rem}
@@ -496,3 +496,16 @@ details.more .exchange {margin-top:.6rem}
 
 .tools-glance details.tools-more summary {display:inline-block;margin-top:.2rem;padding:.3rem .75rem;border:1px solid #9cc2b6;border-radius:999px;background:#eef5f1;color:#0b5c4c;font:600 .86rem/1.4 var(--ui)}
 .tools-glance details.tools-more summary:hover {background:#e2efe9}
+
+/* simpler contents list, and a narrower side column so the text has more room */
+@media (min-width:801px){
+ .layout {grid-template-columns:10.5rem minmax(0,46rem);gap:clamp(1.8rem,4.4vw,4.8rem)}
+}
+.guide nav.toc-simple {gap:.55rem}
+.guide nav.toc-simple a {display:grid;grid-template-columns:1.7rem 1fr;align-items:baseline;font-size:.8rem}
+.guide nav.toc-simple a span {display:inline;margin:0;font:600 .68rem/1.3 var(--ui);letter-spacing:.04em;text-transform:none;color:#8b8f86}
+/* figure: two self-referential sentences, and a third kind */
+#selfref .cf-panel h4 {font:italic 400 1.08rem/1.3 var(--display);color:#20231f}
+#selfref .cf-open h4 {font:600 .95rem/1.35 var(--ui);color:#355a79}
+#selfref .t-sm {font-size:16.5px}
+#selfref .cf-svg {max-width:260px;margin:0 auto}
