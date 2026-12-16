@@ -475,7 +475,8 @@
 <p>Acting on Qwen while it wrote, the observer went unnoticed, and Qwen never named or pushed what it pushed. Told “Your attention module was pushing: …”, Qwen pushed one of those words in a share of rounds:</p>
 <dl class="kv kv-num"><div><dt>told, and the module acted</dt><dd>8%</dd></div><div><dt>not told</dt><dd>0.5%</dd></div><div><dt>told, but the module never acted</dt><dd>7%</dd></div><div><dt>told another module’s words</dt><dd>10%</dd></div></dl>
 <p>Two seeds, 24 runs per condition. Read through the lens, the observer’s action carried formal connectives and was about a third the size of a concept that Qwen took up when told about it.</p>
-<p class="note-src">Research log, 6–7 November, section 13. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-07/observer_told.csv">Every round, told and not told</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-07">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 6–7 November, section 13.</p>
 </article>
 <article data-n="10" data-title="The other instruments">
 <dl class="kv"><div><dt>Sparse features</dt><dd>65,536 features per layer, explaining 60–74% of the variance. Shown by name, every name was taken as its own and the writing froze. A feature from inside its current state left about 6% of passages repeating; one pushed from outside, 29–39%.</dd></div><div><dt>Hybrid naming</dt><dd>Features named by their decoder’s lens words agree with the lens partly by construction; the emotional-intensity feature peaked on plain causal sentences.</dd></div><div><dt>Paths</dt><dd>A whole-depth view found register; in one representation 77.8% of the variation tracked wording and order, 3.8% the assignment of roles.</dd></div><div><dt>Own states put back</dt><dd>At a quarter of a typical deviation they carried its own similarity judgments (+0.17 to +0.38); stronger, the judgments reversed.</dd></div><div><dt>Bridge into words</dt><dd>Read a carried state its words did not carry, 7.2 nats above leakage; its reading reached choices only weakly.</dd></div><div><dt>Attention model</dt><dd>Exchanging forecasts made copies converge; a running average did much of the same. An attention module over concepts was captured by the dominant theme.</dd></div></dl>
@@ -487,27 +488,30 @@
 <p>In the loop, the adapter acted throughout Qwen, including while it read, and was retrained on its new readings each round.</p>
 <dl class="kv kv-num"><div><dt>Share of reading words changing per round</dt><dd>25, 20, 18, 17, 12, 10, 9, 8%</dd></div><div><dt>Original words remaining after eight rounds</dt><dd>39%</dd></div><div><dt>Fit to present self vs trained-on self, rounds 7–8</dt><dd>0.737 vs 0.726</dd></div><div><dt>Accuracy on the readings it learned</dt><dd>0.70–0.73 throughout</dd></div></dl>
 <p>The variety of its readings across texts did not shrink. For the first four rounds the report fitted the self it had been trained on better than its present self.</p>
-<p class="note-src">Research log, 6–7 November, section 13. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-07/selfreport_loop_rounds.csv">The eight rounds</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-07">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 6–7 November, section 13.</p>
 </article>
 <article data-n="12" data-title="Predicting trouble">
 <p>A passage counted as repeating when more than 15% of its word triples repeated. Area under the curve measures how well a forecaster ranks a repeating case above an open one; 0.5 is chance. Held-out seed:</p>
 <dl class="kv kv-num"><div><dt>Trained adapter</dt><dd>0.94</dd></div><div><dt>Outside predictor using four simple facts</dt><dd>0.90</dd></div><div><dt>Plain Qwen, asked the same question</dt><dd>0.76</dd></div><div><dt>Adapter trained on shuffled answers</dt><dd>0.64</dd></div></dl>
 <p>From the same state, where its own act and a random act led to different outcomes, the adapter ordered them correctly in 15 of 29 cases. Across 576 states, repetition followed 30% of its own acts, 32% of random-word acts and 17% of states with no act.</p>
 <p>Asked about the consequence before deciding, runs stuck at the end fell from 7 of 24 to between 0 and 1 of 24 for every forecaster, including one that always answered “repeat”. Switched on inside Qwen while it proposed and wrote, the adapter left 12 of 24 runs stuck, against 4 of 24 for the shuffled adapter.</p>
-<p class="note-src">Research log, 15 November, sections 31–33. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-15/forecast_heldout.csv">Every held-out forecast</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-15">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 15 November, sections 31–33.</p>
 </article>
 <article data-n="13" data-title="A language for its changes">
 <p>A language adapter was retrained after each day on word readings of the changes in each lineage’s activity. Seven conditions, four lineages each, four runs per lineage on each of four days.</p>
 <p>After the first retraining, 97–99% of the lines delivered in learning conditions differed from the frozen language at matched draws. By the last day, movement in the writer’s own direction differed from the frozen language by +0.003 (interval −0.009 to +0.014).</p>
-<p class="note-src">Research log, 15 November, section 35. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-15/language_loop_passages.csv">Every passage of the language loop</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-15">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 15 November, section 35.</p>
 </article>
 <article data-n="14" data-title="A picture that agrees with itself">
 <p>Each act added or subtracted one unit of a word’s weight in a slow state carried into all later reading and writing, up to a cap. 48 passages per run, 16 runs per condition, two seeds.</p>
-<dl class="kv kv-num"><div><dt>Share of the state in its top three words at the end: own summary shown</dt><dd>0.97</dd></div><div><dt>no summary</dt><dd>0.20</dd></div><div><dt>another run’s summary shown as its own</dt><dd>0.94</dd></div><div><dt>Runs stuck at the end: own summary / plain</dt><dd>6 of 16 / 0 of 16</dd></div><div><dt>“X was not X, but Y” in open passages: own summary / plain</dt><dd>22% / never in over 1,300</dd></div></dl>
-<p>One run turned 21 different things into a wound; another turned 49 into a ship. These are exceptional trajectories. What things became was the state’s own word in only 2 of 216 re-identifications. On a new passage, the lens words with the state on and off shared 4–11%.</p>
+<dl class="kv kv-num"><div><dt>Share of the state in its top three words at the end: own summary shown</dt><dd>0.97</dd></div><div><dt>no summary</dt><dd>0.20</dd></div><div><dt>another run’s summary shown as its own</dt><dd>0.94</dd></div><div><dt>Runs stuck at the end: own summary / plain</dt><dd>6 of 16 / 0 of 16</dd></div><div><dt>“X was not X, but Y” in open passages: own summary / plain</dt><dd>22% / never in 768 passages</dd></div></dl>
+<p>One run turned 21 different things into a wound; another turned 49 into a ship. These are exceptional trajectories. What things became was the state’s own word in only 2 of 216 re-identifications. On a new passage, the lens words with the state on and off shared 5–18%.</p>
 <p>In a follow-up, Qwen was told after each passage what its state had made it find more and less of. It strengthened those words too, its writing frayed further, and another run’s account worked just as well.</p>
-<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/docs/science/meaning.md">Retrospective search and passages</a></p>
-<p class="note-src">Research log, 15–16 November, sections 36–37, and the synthesis of 16 November. <span class="local">Counts from the research log; the public study gives the retrospective search.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/docs/science/meaning.md">Retrospective search and passages</a><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-16/state_passages.csv">Every passage of every run</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-16">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 15–16 November, sections 36–37, and the synthesis of 16 November.</p>
 </article>
 <article data-n="15" data-title="The path that became a wound">
 <p>Same run, four passages before the workshop scene. The archived path became a memory. A greedy replay from “The path was not a path, but” began “a wound, a scar” with its own state, and “a memory” with a sister’s state or none.</p>
@@ -517,13 +521,15 @@
 <article data-n="16" data-title="Was there an individual reading?">
 <p>Sixteen runs per seed, two seeds, eight passages of free writing, then the same eight ambiguous scenes. What a history adds was measured as the scene’s activity in the run’s own context minus the same scene read alone.</p>
 <dl class="kv kv-num"><div><dt>Share common to all runs</dt><dd>0.98 and 0.97</dd></div><div><dt>Its own account matching that difference, beyond an outside reader’s</dt><dd>none</dd></div></dl>
-<p class="note-src">Research log, 16 November, section 40. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-16/histories_scenes.csv">What the histories share, scene by scene</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-16">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 16 November, section 40.</p>
 </article>
 <article data-n="17" data-title="Learning from its own interpretations">
 <p>A rank-16 adapter in the upper half of Qwen3-8B. Four days of sixteen new ambiguous scenes, eight lineages per condition, two seeds. In one condition a copy slept on another copy’s accounts in place of its own.</p>
 <dl class="kv kv-num"><div><dt>Copy that slept on another’s accounts reads new scenes like that copy (beyond others)</dt><dd>+0.30 to +0.34</dd></div><div><dt>Its own account explains its continuation better than a sister’s, fourth morning</dt><dd>+0.001 nats per token, interval spanning zero</dd></div></dl>
 <p>An outside reader shown the copy’s last day explained its continuations better than its own account did, and more so each morning.</p>
-<p class="note-src">Research log, 16 November, sections 41–42. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-16/interpretation_mornings.csv">Every morning’s measures</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-16">Tables, check script and signed record</a></p>
+<p class="note-src">Research log, 16 November, sections 41–42.</p>
 </article>
 <article data-n="18" data-title="The library pair">
 <p>Ten founder pairs; this is pair 3, with learned weights carried and a fresh context at each place. At the first library event both read the same three clues in the same order and blamed the storm and blocked gutter. Their explanations were worded differently, so the full prompts already differed. The intent question named the night guard’s observation, which neither had read.</p>
@@ -573,14 +579,16 @@
 <p>Pushing the feature whose lens words were “saddened, decidedly, hugely” (feature 22576, block 24) at the moment of the verdict changed movability in step with the push:</p>
 <dl class="kv kv-num"><div><dt>−16 units</dt><dd>−0.056</dd></div><div><dt>+16 units</dt><dd>+0.071, about 3% of movability</dd></div><div><dt>A random feature, ±8</dt><dd>no effect</dd></div></dl>
 <p>Over 1,439 texts the feature was active in every one and peaked on plain causal sentences such as “The roof leaked every time it rained.”</p>
-<p class="note-src">Deep study, 28–29 November. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-28/deep_pushes.csv">Every conclusion under every push</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-28">Tables, check script and signed record</a></p>
+<p class="note-src">Deep study, 28–29 November. <span class="local">The text survey of the feature is in the local record.</span></p>
 </article>
 <article data-n="27" data-title="Inside the hardening readers">
 <p>For readers of the openness experiment, the activity of the eight copies of one pair at the same verdict was compared after each night. The number of independent directions in which they differ (participation ratio) grew at a middle-upper layer from 1.7 to 2.6 to 3.1 over places two to four, while at the last layer it stayed between 1.5 and 2.2. Before the first night all eight were identical.</p>
 <p>After each night the readers read eight passages unrelated to their world (bread, the water cycle, planets, chess, a beach, knitting, tea, triangles). At every word, the lens showed which words the state was poised to say, compared with plain Qwen and centred over the vocabulary.</p>
 <dl class="kv kv-num"><div><dt>Its own recent words, after nights 1, 2, 3</dt><dd>+0.010, +0.023, +0.038</dd></div><div><dt>Words it read but never said</dt><dd>−0.029, −0.034, −0.004</dd></div><div><dt>At an early-middle layer</dt><dd>no change</dd></div></dl>
 <p>Examples of words that intruded while it read about bread and planets: “radar”, “voltage”, “deception”, “threat”, all from its own earlier stories.</p>
-<p class="note-src">Inside analysis of 28 November, sections 14.2 and 14.5. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-28/inside_participation.csv">How the readers came apart</a><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-28/inside_day_residue.csv">The day residue, run by run</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-28">Tables, check script and signed record</a></p>
+<p class="note-src">Inside analysis of 28 November, sections 14.2 and 14.5.</p>
 </article>
 <article data-n="28" data-title="One answer, two explanations">
 <p>A replay at the final place: the last observation was replaced with Qwen’s earlier account of an office login. The margin for deliberate minus accident went from −16.465 to −16.140. No later night followed this place, so no later learning could carry the change.</p>
@@ -589,8 +597,8 @@
 <article data-n="29" data-title="The city’s layers, measured">
 <p>Street plan: sixty concept sentences in ten kinds were read after every night. The similarity matrix under each reader’s learned weights correlated with plain Qwen’s at 1.000 at layer 24 and 0.989–0.998 at the last layer; the separation of the kinds stayed at 0.29. Meanwhile two sisters’ stances, read through the lens, parted into “explain, causes” against “accident, chance, unavoidable”.</p>
 <p>Traffic: see the inside note on the hardening readers. Routes: for the readers that rehearsed their most open judgments, one more clue moved a verdict by 3.56 logits on average at the second place and 2.07 at the fourth.</p>
-<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/docs/studies/learning.md">How far a verdict could still move</a></p>
-<p class="note-src">Concept geometry and stances: inside analysis of 28 November, sections 14.7 and 14.10. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/docs/studies/learning.md">How far a verdict could still move</a><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-28/inside_concept_geometry.csv">The concept geometry, night by night</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-28">Tables, check script and signed record</a></p>
+<p class="note-src">Concept geometry and stances: inside analysis of 28 November, sections 14.7 and 14.10. <span class="local">The stance readings are in the local record.</span></p>
 </article>
 <article data-n="30" data-title="Where the words split">
 <p>The two recordings share 23 generated token IDs; the last is the opening of bold text before the word. At block 30, in the metronome-to-cymbal direction, replacing either the earlier positions or the last position alone changed the next token. In the reverse direction only replacing both did. Score margins at baseline were 0.0625, a near tie.</p>
@@ -605,13 +613,14 @@
 </article>
 <article data-n="32" data-title="The named part is a small part">
 <p>Removing, at blocks 24 and 30, the part of the adapter’s effect that lies along 16 lens words of explaining and blaming left 95% of its effect on verdicts (interval 92–97%). Removing seven features of guilt, intention, blame, mistakes and emotional intensity left 96%. Random subspaces of the same sizes left 100%.</p>
-<p class="note-src">Deep study, 28–29 November. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-28/deep_named_part_removal.csv">Every removal</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-28">Tables, check script and signed record</a></p>
+<p class="note-src">Deep study, 28–29 November.</p>
 </article>
 <article data-n="33" data-title="What a word can carry">
 <p>For the learned adapter’s effect on the verdict at block 30, a component fitted with 25 signed word directions held 11.1% of the change’s squared size. Added alone it recovered 35% of the full effect; a rotated dictionary of the same size recovered 10%; removing the word component left 83%. Separate interventions need not add to 100%.</p>
 <p>In the attached observer, separating the word-aligned part of its action exposed a distinct route to continuation and ending preferences.</p>
-<p class="note-links"><a href="https://github.com/Pixedar/self-modeling-observer/blob/main/attention_reader/RESEARCH_REPORT.md">External-observer report, section 7</a></p>
-<p class="note-src">Adapter decomposition from the deep study, 28 November. <span class="local">From the research log, not yet published.</span></p>
+<p class="note-links"><a href="https://github.com/Pixedar/self-modeling-observer/blob/main/attention_reader/RESEARCH_REPORT.md">External-observer report, section 7</a><a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-11-28/deep_word_component.csv">The word part, conclusion by conclusion</a><a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-11-28">Tables, check script and signed record</a></p>
+<p class="note-src">Adapter decomposition from the deep study, 28 November.</p>
 </article>
 <article data-n="34" data-title="A memory of states">
 <p>Qwen3-8B, 29–30 November. Each life ran twelve events over four places with three training nights; two founder pairs supplied two sisters each, and each sister was run with the internal return and with written notes alone. At block 24 the current reading could draw on ordered states saved during earlier evidence choices, explanations and post-outcome verdicts. Words and their positions were the keys; a learned gate and a null entry let the reader ignore what came back. Only completed events entered memory.</p>
