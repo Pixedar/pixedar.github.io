@@ -509,3 +509,9 @@ details.more .exchange {margin-top:.6rem}
 #selfref .cf-open h4 {font:600 .95rem/1.35 var(--ui);color:#355a79}
 #selfref .t-sm {font-size:16.5px}
 #selfref .cf-svg {max-width:260px;margin:0 auto}
+
+.cv-note {margin:2.6rem auto 1.1rem;font:400 .86rem/1.5 var(--ui);color:var(--muted)}
+.cv-note a {display:inline-flex;align-items:center;gap:.45rem;color:inherit;text-decoration:none}
+.cv-note a u {text-underline-offset:3px;text-decoration-thickness:1px}
+.cv-note a:hover {color:var(--ink)}
+@media print {.cv-note {display:none}}

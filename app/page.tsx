@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ProjectCard } from "@/components/project-card"
 import { ProjectModal } from "@/components/project-modal"
-import { Linkedin, Github, Mail, Archive, Youtube } from "lucide-react"
+import { Linkedin, Github, Mail, Archive, Youtube, FileText } from "lucide-react"
 
 
 const projects = [
@@ -257,11 +257,38 @@ export default function PortfolioPage() {
               <Youtube className="w-5 h-5" style={{color: "#1a1a1a"}}/>
             </a>
 
+            <a
+                href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Wiktor_Tomasik_CV.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+                style={{
+                  backgroundColor: "rgba(26, 26, 26, 0.08)",
+                  border: "1px solid rgba(26, 26, 26, 0.15)",
+                }}
+                aria-label="CV (PDF)"
+                title="CV (PDF)"
+            >
+              <FileText className="w-5 h-5" style={{color: "#1a1a1a"}}/>
+            </a>
+
           </div>
 
           <p className="text-lg md:text-xl text-pretty max-w-2xl mx-auto" style={{color: "#4a4a4a"}}>
             Welcome to my portfolio. Here you'll find a curated selection of my work, showcasing projects that push
             creative and technical boundaries.
+          </p>
+          <p className="mt-3 text-sm" style={{color: "#7a7a7a"}}>
+            If you are thinking of working with me,{" "}
+            <a
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Wiktor_Tomasik_CV.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-[#1a1a1a]"
+            >
+              here is my CV
+            </a>
+            .
           </p>
         </div>
 

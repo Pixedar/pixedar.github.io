@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import {
   Download,
+  FileText,
   Github,
   Maximize2,
   Music2,
@@ -949,8 +950,23 @@ export function ProjectDetailEmotionAttractor() {
           </div>
         ) : null}
 
+        {/* CV link */}
+        <p className="mt-12 text-sm text-center" style={{ color: "#7a7a7a" }}>
+          <a
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Wiktor_Tomasik_CV.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-black transition-colors"
+          >
+            <FileText className="w-4 h-4" />
+            <span>
+              If you are thinking of working with me, <span className="underline underline-offset-4">here is my CV</span>.
+            </span>
+          </a>
+        </p>
+
         {/* Subtle rights notice (Android app projects only) */}
-        <p className="mt-10 text-[10px] leading-snug text-black/40 text-center">
+        <p className="mt-4 text-[10px] leading-snug text-black/40 text-center">
           © 2026 Wiktor Tomasik. All rights reserved. For licensing/collaboration, contact me.
         </p>
       </div>
