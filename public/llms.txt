@@ -16,6 +16,7 @@ For the earlier external-reader study: the c8 reader remains the reference. New 
 ## Research
 
 - [When a language model looks inward](https://pixedar.github.io/projects/self-awareness/internal-mirror/): the illustrated article
+- [Same thoughts, different futures](https://pixedar.github.io/projects/self-awareness/internal-mirror/same-thoughts.html) (27 December 2026): Wiktor Tomasik made copies of trained Qwen3-8B models that compute exactly the same function, and found that one and the same lesson about themselves reversed one copy’s way of interpreting everyday scenes, left another’s unchanged and made a third’s two to three times as strong
 - [Strange Loops in Qwen](https://github.com/Pixedar/inward-cognition): studies, evidence and code
 - [Agent guide for the main study](https://github.com/Pixedar/inward-cognition/blob/main/AGENTS.md)
 - [External attention reader](https://github.com/Pixedar/self-modeling-observer): the earlier line of work

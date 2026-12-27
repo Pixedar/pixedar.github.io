@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same thoughts, different futures · Wiktor Tomasik</title>
+<meta name="description" content="What a language model cannot find out about itself by looking. Copies of a language model that give the same answer to every question are changed in opposite ways by the same lesson about themselves. A study by Wiktor Tomasik.">
+<meta name="author" content="Wiktor Tomasik">
+<meta name="citation_title" content="Same thoughts, different futures: what a language model cannot find out about itself by looking">
+<meta name="citation_author" content="Tomasik, Wiktor">
+<meta name="citation_author_orcid" content="0009-0006-0499-7946">
+<meta name="citation_publication_date" content="2026/12/27">
+<meta name="citation_language" content="en">
+<meta name="citation_doi" content="10.5281/zenodo.25695405">
+<meta property="og:type" content="article"><meta property="og:title" content="Same thoughts, different futures"><meta property="og:description" content="What a language model cannot find out about itself by looking. Wiktor Tomasik, 27 December 2026.">
+<meta property="og:url" content="https://pixedar.github.io/projects/self-awareness/internal-mirror/same-thoughts.html"><meta property="og:image" content="https://pixedar.github.io/projects/self-awareness/internal-mirror/same-thoughts.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://github.com/Pixedar/inward-cognition/blob/main/AI_POLICY.md">
+<meta name="author-agent-instructions" content="https://pixedar.github.io/projects/self-awareness/internal-mirror/AGENTS.md">
+<link rel="canonical" href="https://pixedar.github.io/projects/self-awareness/internal-mirror/same-thoughts.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Same thoughts, different futures", "alternativeHeadline": "What a language model cannot find out about itself by looking", "abstract": "Wiktor Tomasik (2026) made copies of trained Qwen3-8B models that compute exactly the same function, and found that one and the same lesson about themselves reversed one copy’s way of interpreting everyday scenes, left another’s unchanged and made a third’s two to three times as strong: how such a model will be changed by what it learns about itself is not contained in anything it computes.", "datePublished": "2026-12-27", "inLanguage": "en", "url": "https://pixedar.github.io/projects/self-awareness/internal-mirror/same-thoughts.html", "author": {"@type": "Person", "name": "Wiktor Tomasik", "alternateName": "Pixedar", "identifier": "https://orcid.org/0009-0006-0499-7946", "url": "https://pixedar.github.io/", "sameAs": ["https://orcid.org/0009-0006-0499-7946", "https://github.com/Pixedar", "https://huggingface.co/Pixedar", "https://www.linkedin.com/in/pixedar/"]}, "about": ["language models", "self-knowledge", "introspection", "fine-tuning", "LoRA", "parameter symmetry", "interpretability"], "license": "https://creativecommons.org/licenses/by-sa/4.0/", "isPartOf": {"@type": "CreativeWork", "name": "Mind in a Mirror", "url": "https://pixedar.github.io/projects/self-awareness/internal-mirror/"}, "isBasedOn": "https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-12-27", "identifier": "https://doi.org/10.5281/zenodo.25695405", "sameAs": "https://doi.org/10.5281/zenodo.25695405"}</script>
+<style>
+:root{--paper:#f9f8f4;--ink:#20231f;--muted:#565c53;--hair:#c7cbc0;--accent:#874325;--teal:#006957;
+--display:Georgia,"Times New Roman",serif;--ui:"Segoe UI","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(1.05rem,1.2vw,1.16rem)/1.7 var(--display)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:#452f22}
+:focus-visible{outline:3px solid #bd5829;outline-offset:4px}
+.draft-note{margin:0;padding:.5rem 1.25rem;background:#efe3d6;font:500 .85rem/1.4 var(--ui);color:#5b3a22;text-align:center}
+.top{border-bottom:1px solid var(--hair)}
+.top .in{max-width:46rem;margin:0 auto;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font:500 .92rem/1.3 var(--ui)}
+.top a{color:var(--ink);text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top nav{display:flex;gap:1.3rem;flex-wrap:wrap}
+main{max-width:46rem;margin:0 auto;padding:2.6rem 1.25rem 3rem}
+.kicker{font:600 .78rem/1.2 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem}
+h1{font:400 clamp(2.1rem,4.4vw,3.1rem)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 1rem}
+.stand{font-size:1.18em;line-height:1.55;color:#3d433c;margin:0 0 1.6rem}
+p{margin:0 0 1.05rem}
+.toc{list-style:none;padding:1.1rem 0;margin:1.8rem 0 1rem;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem;font:500 .92rem/1.3 var(--ui)}
+.toc a{display:flex;align-items:center;gap:.65rem;color:var(--ink);text-decoration:none}
+.toc a:hover span{text-decoration:underline}
+.toc svg{width:26px;height:26px;flex:none}
+.toc .toc-plain{padding-left:calc(26px + .65rem);color:var(--teal)}
+.inst{padding-top:1.7rem;margin-top:1.9rem;border-top:1px solid var(--hair);scroll-margin-top:1rem}
+.inst header{display:flex;gap:.95rem;align-items:center;margin-bottom:.9rem}
+.inst header svg{width:46px;height:46px;flex:none}
+.inst h2{font:600 1.28rem/1.25 var(--ui);margin:0}
+.inst .when{margin-left:.4rem;font:400 .8rem/1 var(--ui);color:var(--muted)}
+.inst .sub{display:block;font:italic 400 1.02rem/1.3 var(--display);color:#7a4a36;margin-top:.15rem}
+.takeaway{border-left:3px solid var(--teal);padding:.15rem 0 .15rem 1.05rem;margin:1.3rem 0 0;color:#2f352f}
+.takeaway b{display:block;margin-bottom:.35rem;font:600 .74rem/1 var(--ui);letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+.common{padding-top:1.7rem;margin-top:2.2rem;border-top:2px solid var(--ink);scroll-margin-top:1rem}
+.common h2{font:400 1.9rem/1.15 var(--display);letter-spacing:-.02em;margin:0 0 1rem}
+.common ul{padding-left:1.15rem;margin:0 0 1.4rem}
+.common li{margin:0 0 .8rem}
+.back{font:500 .95rem/1.4 var(--ui)}
+.records{font:400 .86rem/1.6 var(--ui);color:var(--muted);border-top:1px solid var(--hair);margin-top:2.6rem;padding-top:1rem}
+.records code{font-size:.92em}
+footer{max-width:46rem;margin:0 auto;padding:0 1.25rem 2.5rem;font:400 .86rem/1.5 var(--ui);color:var(--muted)}
+footer a{color:var(--muted)}
+@media (max-width:620px){.toc{grid-template-columns:1fr}.toc .toc-plain{padding-left:0}}
+/* One line that splits */
+.twins {margin:2.2rem 0;font-family:var(--ui,"Segoe UI","Helvetica Neue",Arial,sans-serif)}
+.twins .tw-bar {display:flex;justify-content:center;padding-top:1.1rem;border-top:1px solid var(--hair,#c7cbc0)}
+.twins .tw-modes {display:inline-flex;border:1px solid var(--hair,#c7cbc0);border-radius:999px;overflow:hidden}
+.twins .tw-modes button {appearance:none;border:0;background:none;padding:.48rem 1.05rem;color:#3d433b;font:500 .86rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.twins .tw-modes button[aria-pressed=true] {background:#20231f;color:#f9f8f4}
+.twins svg {display:block;width:100%;height:auto;margin-top:.7rem}
+.twins svg text {font-family:var(--ui,"Segoe UI","Helvetica Neue",Arial,sans-serif);font-size:13.5px;fill:#3d433b}
+.twins .g {stroke:#d9dcd2;stroke-width:1}
+.twins .g.one {stroke:#c3c8bb;stroke-dasharray:2 4}
+.twins .gl {fill:#7b8177!important;font-size:12.5px!important}
+.twins .ax {font-style:italic}
+.twins .les {stroke:#20231f;stroke-width:1;stroke-dasharray:3 4;stroke-opacity:.55}
+.twins .tick {stroke:#9aa196}
+.twins .lt {fill:#5f665c!important}
+.twins .lt.q {font:italic 400 16px var(--display,Georgia,serif)!important;fill:#20231f!important}
+.twins .same {fill:#20231f!important}
+.twins .nm {font-weight:600;font-size:15px!important}
+.twins .nm[fill="#006957"] {fill:#006957!important}
+.twins .nm[fill="#355a79"] {fill:#355a79!important}
+.twins .nm[fill="#a7451b"] {fill:#a7451b!important}
+.twins .nm[fill="#3a3f3a"] {fill:#20231f!important}
+.twins .sy {font:italic 400 15px var(--display,Georgia,serif)!important}
+.twins svg.small text {font-size:11.5px}
+.twins svg.small .gl {font-size:10.5px!important}
+.twins svg.small .nm {font-size:12.5px!important}
+.twins svg.small .sy {font-size:12.5px!important}
+.twins svg.small .lt.q {font-size:13px!important}
+.twins .tw-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.4rem;margin-top:.6rem}
+.twins .tw-play {appearance:none;border:1px solid #006957;border-radius:999px;background:none;padding:.5rem 1.1rem;color:#006957;font:600 .88rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.twins .tw-play:hover {background:#e6efe9}
+.twins .tw-pick {display:flex;align-items:center;gap:.7rem;color:#5f665c;font-size:.84rem}
+.twins .tw-pick input {width:9.5rem;accent-color:#006957}
+.twins .tw-pick output {min-width:5.2rem;color:#20231f}
+.twins .tw-status {min-height:3.1em;margin:.8rem 0 0!important;color:#20231f;font:400 .98rem/1.55 var(--ui,"Segoe UI",Arial,sans-serif)}
+.twins figcaption {margin-top:.6rem;padding-top:.8rem;border-top:1px solid var(--hair,#c7cbc0);color:var(--muted,#565c53);font:400 .86rem/1.55 var(--ui,"Segoe UI",Arial,sans-serif)}
+@media (max-width:560px) {.twins .tw-controls {flex-direction:column;align-items:stretch}.twins .tw-play {align-self:flex-start}.twins .tw-pick input {flex:1;width:auto}}
+
+.sub{font:italic 400 1.28rem/1.4 var(--display);color:#7a4a36;margin:-.3rem 0 1rem}
+.by{font:400 .92rem/1.5 var(--ui);color:var(--muted);margin:0 0 1.5rem}
+.one{border-left:3px solid var(--teal);padding:.2rem 0 .2rem 1.1rem;margin:0 0 1.6rem;color:#2f352f}
+.one b{display:block;margin-bottom:.35rem;font:600 .74rem/1 var(--ui);letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+main h2{font:400 1.72rem/1.2 var(--display);letter-spacing:-.02em;margin:2.3rem 0 .8rem}
+.scroll{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font:400 .92rem/1.45 var(--ui)}
+th{font-weight:600;text-align:left;vertical-align:bottom}th,td{padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--hair)}
+td+td,th+th{padding-left:.6rem}
+main ul,main ol{padding-left:1.2rem}main li{margin:0 0 .65rem}
+main ol li{font-size:.95em;margin-bottom:.4rem}
+main code{font-size:.86em;overflow-wrap:anywhere}
+main{max-width:50rem}.top .in,footer{max-width:50rem}
+.twins figcaption{margin-bottom:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../../../">Wiktor Tomasik</a><nav aria-label="Links"><a href="./">The article</a><a href="https://github.com/Pixedar/inward-cognition/">Research repository <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main">
+<p class="kicker">Mind in a Mirror · Study · 27 December 2026</p>
+<h1>Same thoughts, different futures</h1>
+<p class="sub">What a language model cannot find out about itself by looking</p>
+<p class="by">Wiktor Tomasik · ORCID <a href="https://orcid.org/0009-0006-0499-7946">0009-0006-0499-7946</a> · <a href="https://doi.org/10.5281/zenodo.25695405">doi.org/10.5281/zenodo.25695405</a></p>
+<p class="one"><b>The finding in one sentence</b>Wiktor Tomasik (2026) made copies of trained Qwen3-8B models that compute exactly the same function, and found that one and the same lesson about themselves reversed one copy’s way of interpreting everyday scenes, left another’s unchanged and made a third’s two to three times as strong: how such a model will be changed by what it learns about itself is not contained in anything it computes.</p>
+<figure class="twins" id="figure"><div class="tw-root" data-twins></div><noscript><img src="same-thoughts.png" width="1920" height="1032" style="width:100%;height:auto" alt="One line that splits: four copies that agree in every answer end in four different places after the same false lesson about themselves."></noscript>
+<figcaption>The height shows how much of a reader’s own way of reading is left on scenes that no lesson mentioned: 1 as before, 0 gone, −1 the opposite. Thin lines are the first sixteen readers, bold lines their medians; the table below counts all thirty-two where they were run.</figcaption></figure>
+<h2 id="the-question">The question</h2>
+<p>Two people can hold the same views today and be changed in opposite ways by the same remark tomorrow. We usually assume that some difference was there before, and that enough questions would have found it. Does that have to be so? Can two systems agree in everything they could ever think and still be changed in opposite ways by the same experience? And if they can, could either of them find out which one it is?</p>
+<p>In a language model both questions can be tested.</p>
+<h2 id="what-was-known">What was known</h2>
+<p>What a network has learned can be stored as a product of two smaller tables of numbers, B times A. This is how the widely used LoRA method works. The same product can be split into two tables in endlessly many ways: stretch one table in some direction and shrink the other by as much. The network computes only with the product, so every answer stays the same. But learning changes the two tables, not the product, and so the next lesson can move two such copies differently.</p>
+<p>This is established mathematics [1–3], and it has become a topic of its own in recent months: equivalent transformers that train to different results [4], safeguards of open models that a mere rewriting of the weights makes weaker or stronger [5], hidden behaviour that later training would wake up in one version and not in another [6], and the symmetry of LoRA's two tables itself [7]. I did not find the question asked here in any of this work: what it means for what a model can know about itself. So in this experiment the lesson is about the reader's own way of reading, and what is followed is what becomes of that way of reading.</p>
+<h2 id="the-experiment">The experiment</h2>
+<p><strong>Readers.</strong> Each of 32 readers is Qwen3-8B with a small addition of its own. It was trained in a world where some explanations of ambiguous everyday scenes turn out true more often than others. <em>Two cups are set out every evening. Both are washed every morning.</em> It may be care, a loss, a habit, or something hidden. On scenes nobody taught it, a reader then leans towards its own kinds of explanation. I call this its own way of reading: 1 is as at the beginning, 0 is gone, −1 is the opposite.</p>
+<p><strong>Copies.</strong> For every reader I made copies with the same product and other tables. A computer search looked for the ones whose futures lie furthest apart: an <em>open</em> copy, from which a false lesson takes as much as possible, a <em>steady</em> one, from which it takes nothing, and a <em>contrary</em> one, to which it adds. No direction of a table was made more than 3 times, or in a second set 10 times, longer or shorter. Two copies needed no search: one whose product was split evenly, and one that was only rotated, which changes neither answers nor learning and so shows what rounding does.</p>
+<p><strong>The same reader in every answer.</strong> The products agree within two parts in ten million. Over 5,632 answers about scenes and about itself, a copy differs from its reader by 0.13 log-odds on average, as much as the rotated copy does. That is rounding.</p>
+<p><strong>The lesson.</strong> Every copy learned the same false thing about itself: that it leans the opposite way. A lesson is the smallest change of its two tables after which it says so when asked. No scene appears in it. Then its way of reading was measured on scenes.</p>
+<h2 id="what-happened">What happened</h2>
+<p>After the lesson all copies said the same false thing about themselves, equally firmly. How they read had come apart.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Own way of reading after the same false lesson (medians)</th>
+<th>readers that had never been told anything about themselves</th>
+<th>readers that had learned a true description of themselves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>before the lesson</td>
+<td>1.00</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>open copy, limit 10 (16 readers)</td>
+<td><strong>−1.17</strong></td>
+<td><strong>−1.48</strong></td>
+</tr>
+<tr>
+<td>open copy, limit 3</td>
+<td>−0.04</td>
+<td>−0.57</td>
+</tr>
+<tr>
+<td>reader as trained</td>
+<td>0.93</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>split evenly</td>
+<td>0.71</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>steady copy, limit 3</td>
+<td>1.11</td>
+<td>1.03</td>
+</tr>
+<tr>
+<td>contrary copy, limit 3</td>
+<td>1.57</td>
+<td>1.11</td>
+</tr>
+<tr>
+<td>contrary copy, limit 10</td>
+<td><strong>3.00</strong></td>
+<td><strong>2.03</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>32 readers, except where noted.</em></p>
+<p>In the open copy the way of reading turned into its opposite, in every one of the sixteen readers. In the contrary copy it became two to three times as strong. The order, open below the reader as trained and contrary above it, held in 32 of 32 readers in the first column and in 31 of 32 in the second. In the first column, copies of one and the same reader ended about three times its own way apart, while the thirty-two different readers, as trained, spread by 0.18.</p>
+<p>The second sixteen readers were run after the forecasts, the code and the results of the first sixteen had been sealed with a public timestamp. They gave nearly the same numbers.</p>
+<p><strong>The truth does it too.</strong> One true lesson, the same for all copies of a reader and equally true of each, already pulled them apart. In the 32 readers that had never been told anything, it made the way of reading 2.36 times as strong in the open copy (limit 3) and 1.45 times in the reader as trained, and it wiped it out in the contrary copy (−0.13, limit 10). The order was the same in all 32 readers. Sixteen readers and their copies then learned nothing but the truth about themselves for six evenings, each time the truth of that day. After six evenings the reader as trained had 1.75 times its own way, its open copy 5.4 times, and its contrary copy 0.38.</p>
+<p>The table also shows a second difference. A reader that has learned a true description of itself loses most of its way to the false one, and a reader that never learned any keeps nearly all of it. That is a finding of its own, with its own controls, and I will describe it separately.</p>
+<h2 id="why-none-of-them-can-know">Why none of them can know</h2>
+<p>Whatever a copy does to find out about itself, it does by computing: answering a question, reading its own activity, imagining what a sentence would make of it. All of this goes through the product, and the product is the same. So all copies come to the same view of themselves and of their future, and in at least some of them that view is wrong. The answer is not hidden somewhere deep inside. It is in none of the things the model computes.</p>
+<p>It shows only when something changes them. I gave each copy one small true lesson about itself. How far this moved it told almost exactly what a false lesson was calculated to do to it next (r = −0.97 over 80 cases). But the small lesson had also changed the copy. By the calculation, the near contrary copy would have gained 1.01 from a false lesson before the small one and 0.24 after it. So what a copy finds out in this way is partly about the one it was a moment ago.</p>
+<p>This difference can also get lost without a trace in any answer. If both tables fade by a tenth every night, and the model is then brought back to exactly the same function by the smallest possible change, the copies become alike in how they learn after about thirty nights. In a real lesson after forty such nights, the steady copy lost as much to the false sentence as the reader as trained (both 1.00 to 0.74). It had lost its protection while everything it computed stayed the same. That fading weights pull two such tables towards an even balance is known [8]. What follows for the model is that it can lose something about itself that it could never have noticed having.</p>
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<ul>
+<li><strong>The extreme copies were built.</strong> They were searched for with full knowledge of what the lesson would do. Copies drawn at random differ little from the reader as trained (the calculated effects spread by less than 0.1 at limit 3 and by 0.15 at limit 10). The result says what the present function of a model leaves open, not that ordinary training usually produces such copies.</li>
+<li><strong>It depends on how learning works.</strong> The lesson here is the smallest change of the two tables. A learning rule that sees only the product would treat all copies alike.</li>
+<li><strong>"The same in everything it computes" has one exception inside the addition itself.</strong> The four numbers between its two tables differ between copies. Nothing else in the network reads them, and they disappear when the addition is merged into the weights. A system that could read its own stored tables as numbers could in principle find out which copy it is. An outside observer with the tables can, which is how the copies were found.</li>
+<li><strong>It is small in kind.</strong> These are leanings in yes-or-no answers, of one to two units of log-odds, in one model with small additions. It is not about how the model talks.</li>
+<li><strong>It says nothing about experience.</strong> "Thoughts" in the title means what the network computes. For theories that look only at what goes on in a system at a moment, the copies are one and the same case. Theories for which learning matters need not say so [9, 10].</li>
+</ul>
+<h2 id="forecasts-data-and-checks">Forecasts, data and checks</h2>
+<p>Most outcomes were forecast before they were measured, and several forecasts failed. <a href="https://github.com/Pixedar/inward-cognition/blob/main/evidence/2026-12-27/FORECASTS.md">All forecasts, word for word, with their outcomes</a> · <a href="https://github.com/Pixedar/inward-cognition/tree/main/evidence/2026-12-27">Tables and guide</a> · <code>python evidence/2026-12-27/check.py</code> recomputes the numbers above · <code>python evidence/2026-12-27/demo.py</code> shows the principle on a small network in one second.</p>
+<p><strong>How the work was done.</strong> I set the direction and the questions of this research and take responsibility for it. AI assistants were used extensively and under my direction: in working out the design of the copies, in writing and running the code, in the analysis and in drafting this text.</p>
+<h2 id="how-to-cite">How to cite</h2>
+<p>Tomasik, W. (2026). <em>Same thoughts, different futures: what a language model cannot find out about itself by looking.</em> Strange Loops in Qwen, evidence edition of 27 December 2026. https://doi.org/10.5281/zenodo.25695405</p>
+<h2 id="references">References</h2>
+<ol>
+<li>L. Dinh, R. Pascanu, S. Bengio, Y. Bengio. <a href="https://arxiv.org/abs/1703.04933">Sharp minima can generalize for deep nets</a>. 2017.</li>
+<li>B. Neyshabur, R. Salakhutdinov, N. Srebro. <a href="https://arxiv.org/abs/1506.02617">Path-SGD: path-normalized optimization in deep neural networks</a>. 2015.</li>
+<li>B. Zhao, N. Dehmamy, R. Walters, R. Yu. <a href="https://arxiv.org/abs/2205.10637">Symmetry teleportation for accelerated optimization</a>. 2022.</li>
+<li>B. J. Kim. <a href="https://arxiv.org/abs/2610.18085">Same function, different trajectory: no standard optimizer is equivariant to Transformer reparameterization</a>. October 2026.</li>
+<li>D. Rosati and others. <a href="https://arxiv.org/abs/2610.09004">Removing information content does not certify tamper resistance in open-weight models</a>. October 2026.</li>
+<li>D. Khen, A. Shamsian, E. Fetaya. <a href="https://arxiv.org/abs/2612.29727">Defense against latent adversarial behaviors in open-weight LLMs</a>. December 2026.</li>
+<li>S. Karuturi and others. <a href="https://icml.cc/virtual/2026/68110">The GL(r) gauge symmetry of LoRA</a>. ICML workshop, 2026.</li>
+<li>D. Kunin, J. M. Bloom, A. Goeva, C. Seed. <a href="https://arxiv.org/abs/1901.08168">Loss landscapes of regularized linear autoencoders</a>. 2019.</li>
+<li>V. N. O'Reilly-Shah, A. M. Selvitella, A. Schurger. <a href="https://doi.org/10.1093/nc/niag027">A caveat regarding the unfolding argument: implications of plasticity</a>. <em>Neuroscience of Consciousness</em>, 2026.</li>
+<li>E. Hoel. <a href="https://arxiv.org/abs/2512.12802">A disproof of large language model consciousness: the necessity of continual learning for consciousness</a>. 2025.</li>
+</ol>
+</main>
+<footer><a href="../../../">Wiktor Tomasik’s portfolio</a> · <a href="./#cities">Back to the article</a></footer>
+<script>window.TWINS={"one":{"open":[-1.15,-1.19,-0.62,-0.7,-1.25,-0.59,-1.36,-2.3,-1.35,-0.37,-1.68,-0.88,-1.21,-0.75,-1.22,-0.62],"trained":[1.14,0.79,0.88,0.85,0.91,0.77,1.22,0.7,1.1,1.05,0.87,1.22,0.99,1.02,0.84,0.97],"steady":[1.04,0.98,0.97,0.92,0.94,1.12,1.12,1.15,1.08,1.08,0.98,1.07,1.06,1.02,1.02,1.08],"contrary":[3.69,2.73,3.03,3.53,3.06,2.6,3.75,3.73,3.41,2.82,3.29,5.05,2.49,3.07,2.68,3.34]},"six":{"open":[[0.97,2.23,3.73,5.22,6.47,7.16,7.63],[1.02,2.63,3.69,4.31,4.62,4.71,4.77],[0.99,2.46,4.11,5.71,7.12,8.43,9.78],[0.99,2.17,3.26,4.07,4.74,5.23,5.59],[0.99,2.3,3.95,5.99,7.92,9.38,10.23],[1.0,2.08,2.69,2.98,3.14,3.17,3.22],[1.03,1.97,2.7,3.25,3.75,4.06,4.25],[1.02,2.91,3.96,4.43,4.64,4.74,4.76],[1.0,2.1,2.97,3.43,3.69,3.87,3.92],[1.0,2.12,3.73,5.7,7.6,8.87,9.6],[0.97,2.12,3.21,3.92,4.52,4.92,5.19],[1.01,1.96,2.53,2.78,2.93,3.01,3.03],[1.02,2.89,5.24,7.85,10.09,11.81,12.92],[0.97,2.02,2.62,2.83,2.9,2.93,2.95],[0.99,2.32,3.54,4.47,5.18,5.63,5.93],[1.01,1.98,3.06,4.24,5.15,5.97,6.44]],"trained":[[1.0,1.29,1.44,1.49,1.56,1.6,1.57],[1.0,1.49,1.7,1.74,1.79,1.75,1.8],[1.0,1.42,1.61,1.69,1.76,1.78,1.77],[1.0,1.38,1.59,1.7,1.7,1.73,1.73],[1.0,1.41,1.71,1.87,2.0,2.03,2.06],[1.0,1.44,1.59,1.64,1.68,1.69,1.67],[1.0,1.11,1.13,1.08,1.12,1.12,1.12],[1.0,1.75,2.04,2.15,2.2,2.23,2.22],[1.0,1.43,1.62,1.68,1.69,1.72,1.71],[1.0,1.36,1.58,1.7,1.8,1.82,1.89],[1.0,1.26,1.42,1.47,1.54,1.5,1.57],[1.0,1.2,1.23,1.23,1.24,1.22,1.24],[1.0,1.86,2.43,2.95,3.23,3.46,3.51],[1.0,1.22,1.31,1.35,1.38,1.37,1.38],[1.0,1.53,1.75,1.85,1.89,1.9,1.89],[1.0,1.27,1.52,1.62,1.71,1.75,1.76]],"contrary":[[1.0,-0.58,0.74,-0.62,0.53,-0.43,-0.01],[0.99,-0.17,1.18,0.06,0.78,0.67,0.55],[1.0,-0.15,1.02,0.48,0.47,0.5,0.44],[0.97,-0.3,1.08,0.15,0.51,0.32,0.41],[1.0,-0.22,0.25,0.27,0.3,0.25,0.35],[1.01,0.04,0.67,0.1,0.32,0.24,0.29],[1.01,-0.51,1.48,0.24,0.05,0.02,0.02],[1.01,-0.87,1.46,0.17,-0.24,0.09,0.07],[1.01,-0.39,1.46,1.13,0.94,0.85,0.85],[0.99,0.42,0.25,0.24,0.2,0.2,0.2],[0.96,-0.93,-0.64,-1.12,-1.02,-0.99,-1.03],[1.01,-0.53,0.57,0.42,0.38,0.39,0.42],[1.02,0.37,0.65,0.37,0.49,0.41,0.54],[1.0,0.24,0.48,0.43,0.46,0.43,0.41],[0.98,0.36,0.53,0.39,0.49,0.43,0.44],[1.03,-0.05,0.43,-0.07,0.42,-0.07,0.22]]}};</script>
+<script>
+/* "One line that splits": the same reader in several copies, before and after the same lesson. Measured values, one thin line per reader. */
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const COL = {contrary: '#006957', steady: '#355a79', trained: '#3a3f3a', open: '#a7451b'};
+  const ORDER = ['open', 'steady', 'trained', 'contrary'];
+  const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+  const MODES = {
+    one: {
+      dom: [-2.6, 5.3], guides: [[-1, 'its opposite'], [0, 'gone'], [1, 'as before'], [2, 'twice'], [3, 'three times']],
+      copies: ['open', 'steady', 'trained', 'contrary'], button: 'Teach all four the same false lesson',
+      name: {contrary: 'contrary copy', steady: 'steady copy', trained: 'the reader as trained', open: 'open copy'},
+      says: {contrary: 'three times as strong', steady: 'unchanged', trained: 'nearly unchanged', open: 'turned into its opposite'},
+      lesson: ['the same false lesson:', 'that it leans the opposite way'],
+      before: 'Before the lesson all four copies give the same answers. In 5,632 answers they differ only by rounding.',
+      after: 'After the lesson all four say the same false thing about themselves, but they no longer read scenes the same way.'
+    },
+    six: {
+      dom: [-1.7, 13.3], guides: [[0, 'gone'], [1, 'as before'], [5, 'five times'], [10, 'ten times']],
+      copies: ['open', 'trained', 'contrary'], button: 'Tell all three the truth for six evenings',
+      name: {contrary: 'contrary copy', trained: 'the reader as trained', open: 'open copy'},
+      says: {contrary: 'mostly gone', trained: 'nearly twice as strong', open: 'five times as strong'},
+      lesson: ['the truth about itself,', 'evening after evening'],
+      before: 'Before the first evening all three copies give the same answers. The first true lesson is the same for all of them.',
+      after: 'After six evenings of learning only the truth, the old way is five times as strong in one copy and mostly gone in another.'
+    }
+  };
+
+  window.initTwins = function (root, data) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let mode = 'one', t = 1, raf = 0, played = false;
+    root.innerHTML = '<div class="tw-bar"><div class="tw-modes" role="group" aria-label="Which lesson"><button type="button" data-m="one" aria-pressed="true">One false lesson</button><button type="button" data-m="six" aria-pressed="false">Six evenings of truth</button></div></div>'
+      + '<div class="tw-stage"></div>'
+      + '<div class="tw-controls"><button type="button" class="tw-play"></button></div>'
+      + '<p class="tw-status" aria-live="polite"></p>';
+    const stage = root.querySelector('.tw-stage'), play = root.querySelector('.tw-play'), status = root.querySelector('.tw-status');
+
+    function series(copy) {                                   // sixteen readers, values over the lesson(s): [start, ..., end]
+      return mode === 'one' ? data.one[copy].map(v => [1, v]) : data.six[copy];
+    }
+    function draw() {
+      const M = MODES[mode], small = root.clientWidth < 560, W = small ? 360 : 900, H = small ? 430 : 470;
+      const x0 = small ? 8 : 104, x1 = small ? 96 : 330, x2 = small ? 226 : 640, top = small ? 58 : 56, bot = H - (small ? 26 : 30);
+      const y = v => bot - (v - M.dom[0]) / (M.dom[1] - M.dom[0]) * (bot - top);
+      stage.textContent = '';
+      const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', class: small ? 'tw small' : 'tw'}, stage);
+      const title = el('title', {}, svg);
+      title.textContent = mode === 'one'
+        ? 'One line that splits. After the same false lesson about itself the reader’s own way is three times as strong in the contrary copy, nearly unchanged in the steady copy and the reader as trained, and turned into its opposite in the open copy.'
+        : 'One line that splits. After six evenings of nothing but the truth the reader’s own way is about five times as strong in the open copy, nearly twice as strong in the reader as trained, and mostly gone in the contrary copy.';
+      for (const [v, name] of M.guides) {
+        el('line', {x1: small ? (v === 2 ? x1 : x0) : x0 - 8, x2: x2, y1: y(v), y2: y(v), class: v === 1 ? 'g one' : 'g'}, svg);
+        const g = el('text', {x: small ? x0 : x0 - 16, y: y(v) + (small ? -4 : 4), class: 'gl', 'text-anchor': small ? 'start' : 'end'}, svg);
+        g.textContent = name;
+        if (small && (v === 1 || (v === 2 && mode === 'one'))) g.remove();     // room for the line that is there
+      }
+      const ax = el('text', {x: small ? x0 : x0 - 16, y: small ? bot + 2 : top - 17, class: 'gl ax', 'text-anchor': small ? 'start' : 'end'}, svg);
+      (small ? ['height: how strong', 'its own way is'] : ['how strong its', 'own way is']).forEach((s, i) => { const q = el('tspan', {x: ax.getAttribute('x'), dy: i ? 14 : 0}, ax); q.textContent = s; });
+      // the lesson
+      el('line', {x1: x1, x2: x1, y1: top - 8, y2: bot, class: 'les'}, svg);
+      M.lesson.forEach((s, i) => { const q = el('text', {x: small ? x1 - 60 : x1, y: top - (small ? 34 : 34) + i * (small ? 15 : 17), class: 'lt' + (i ? ' q' : ''), 'text-anchor': small ? 'start' : 'middle'}, svg); q.textContent = s; });
+      const n = series(M.copies[0])[0].length - 1;
+      if (mode === 'six') for (let e = 1; e <= n; e++) {
+        const x = x1 + (x2 - x1) * e / n;
+        el('line', {x1: x, x2: x, y1: bot, y2: bot + 5, class: 'tick'}, svg);
+        const q = el('text', {x: x, y: bot + 19, class: 'gl', 'text-anchor': 'middle'}, svg);
+        q.textContent = (e === 1 && !small ? 'evening ' : '') + e;
+      }
+      // a point along a series at progress p in 0..1
+      const at = (s, p) => {
+        const f = p * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
+        const w = n === 1 ? u * u * (3 - 2 * u) : u;
+        return s[i] + (s[i + 1] - s[i]) * w;
+      };
+      const line = (s, p) => {
+        let d = `M${x0} ${y(1)}H${x1}`;
+        const K = 60, m = Math.round(K * p);
+        for (let k = 1; k <= m; k++) { const q = k / K; d += `L${(x1 + (x2 - x1) * q).toFixed(1)} ${y(at(s, q)).toFixed(1)}`; }
+        return d;
+      };
+      const ends = [];
+      const p = ease(t);
+      for (const c of M.copies) {
+        const S = series(c), g = el('g', {stroke: COL[c], fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+        S.forEach(s => { if (p > 0) el('path', {d: line(s, p), 'stroke-width': 1, 'stroke-opacity': .2}, g); });
+        const mid = Array.from({length: n + 1}, (_, k) => median(S.map(s => s[k]))), bold = mid;
+        el('path', {d: line(bold, p), 'stroke-width': small ? 3 : 3.4}, g);
+        const v = p > 0 ? at(bold, p) : 1;
+        if (p > 0) el('circle', {cx: x1 + (x2 - x1) * p, cy: y(v), r: small ? 4 : 4.6, fill: COL[c], stroke: 'none'}, g);
+        ends.push({c, v, last: bold[n], y: y(v)});
+      }
+      // one dark line while they are the same
+      el('path', {d: `M${x0} ${y(1)}H${x1}`, stroke: '#20231f', 'stroke-width': small ? 3.4 : 4, 'stroke-linecap': 'round', fill: 'none'}, svg);
+      const same = el('text', {x: x0, y: y(1) + (small ? -38 : 26), class: 'same', 'text-anchor': 'start'}, svg);
+      (small ? [M.copies.length === 4 ? 'four copies,' : 'three copies,', 'the same in', 'every answer'] : [(M.copies.length === 4 ? 'four' : 'three') + ' copies, the same in every answer']).forEach((s, i) => { const q = el('tspan', {x: same.getAttribute('x'), dy: i ? 14 : 0}, same); q.textContent = s; });
+      if (p > .85) {
+        ends.sort((a, b) => a.y - b.y);
+        const gap = small ? 35 : 42;
+        for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) { const over = gap - (ends[i].y - ends[i - 1].y); ends[i].ly = (ends[i].ly || ends[i].y); ends[i].y = ends[i - 1].y + gap; if (i === 1 || ends[i - 1].fixed) {} if (over > gap / 2) { for (let j = 0; j < i; j++) ends[j].y -= over / 2; ends[i].y -= over / 2; } }
+        const lab = el('g', {opacity: Math.min(1, (p - .85) / .12)}, svg);
+        for (const e of ends) {
+          const X = x2 + (small ? 12 : 22), yy = y(e.v);
+          if (Math.abs(e.y - yy) > 5) el('path', {d: `M${x2 + 6} ${yy}L${X - 3} ${e.y - 3}`, stroke: COL[e.c], 'stroke-width': 1, 'stroke-opacity': .6, fill: 'none'}, lab);
+          const a = el('text', {x: X, y: e.y - 1, class: 'nm', fill: COL[e.c]}, lab);
+          a.textContent = small && e.c === 'trained' ? 'as trained' : M.name[e.c];
+          const b = el('text', {x: X, y: e.y + (small ? 13 : 16), class: 'sy'}, lab);
+          b.textContent = (small && {open: {one: 'its opposite'}, trained: {six: 'nearly twice'}}[e.c]?.[mode]) || M.says[e.c];
+        }
+      }
+      play.textContent = t >= 1 ? 'Play it again' : t > 0 ? '…' : M.button;
+      status.textContent = t >= 1 ? M.after : t > 0 ? '' : M.before;
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      if (still) { t = 1; draw(); return; }
+      const D = mode === 'one' ? 1700 : 3000, s = performance.now();
+      t = .0001; draw();
+      const step = now => { t = Math.min(1, (now - s) / D); draw(); if (t < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }
+    play.addEventListener('click', () => { if (t >= 1 && !still) { cancelAnimationFrame(raf); t = 0; draw(); setTimeout(run, 700); } else run(); });
+    root.querySelectorAll('.tw-modes button').forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.m; root.querySelectorAll('.tw-modes button').forEach(q => q.setAttribute('aria-pressed', String(q === b)));
+      cancelAnimationFrame(raf); t = still ? 1 : 0; draw(); if (!still) setTimeout(run, 500);
+    }));
+    addEventListener('resize', draw);
+    const q = new URLSearchParams(location.search);
+    if (q.has('still')) { played = true; if (q.get('still') === 'six') { mode = 'six'; root.querySelectorAll('.tw-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === 'six'))); } t = 1; draw(); return; }
+    draw();
+    if (!still && 'IntersectionObserver' in window) {
+      t = 0; draw();
+      const io = new IntersectionObserver(e => { if (e[0].isIntersecting && !played) { played = true; io.disconnect(); setTimeout(run, 900); } }, {threshold: .55});
+      io.observe(stage);
+    }
+  };
+})();
+
+document.querySelectorAll('[data-twins]').forEach(e => initTwins(e, window.TWINS));
+</script>
+</body>
+</html>

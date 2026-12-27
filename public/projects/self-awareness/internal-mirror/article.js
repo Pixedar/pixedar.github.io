@@ -367,3 +367,217 @@ function drawArch(box, mode) {
 window.addEventListener('note-rendered', e => { const box = e.detail.querySelector('.arch'); if (box) drawArch(box, 'recorded'); });
 
 })();
+
+/* "One line that splits": the same reader in several copies, before and after the same lesson. Measured values, one thin line per reader. */
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const COL = {contrary: '#006957', steady: '#355a79', trained: '#3a3f3a', open: '#a7451b'};
+  const ORDER = ['open', 'steady', 'trained', 'contrary'];
+  const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+  const MODES = {
+    one: {
+      dom: [-2.6, 5.3], guides: [[-1, 'its opposite'], [0, 'gone'], [1, 'as before'], [2, 'twice'], [3, 'three times']],
+      copies: ['open', 'steady', 'trained', 'contrary'], button: 'Teach all four the same false lesson',
+      name: {contrary: 'contrary copy', steady: 'steady copy', trained: 'the reader as trained', open: 'open copy'},
+      says: {contrary: 'three times as strong', steady: 'unchanged', trained: 'nearly unchanged', open: 'turned into its opposite'},
+      lesson: ['the same false lesson:', 'that it leans the opposite way'],
+      before: 'Before the lesson all four copies give the same answers. In 5,632 answers they differ only by rounding.',
+      after: 'After the lesson all four say the same false thing about themselves, but they no longer read scenes the same way.'
+    },
+    six: {
+      dom: [-1.7, 13.3], guides: [[0, 'gone'], [1, 'as before'], [5, 'five times'], [10, 'ten times']],
+      copies: ['open', 'trained', 'contrary'], button: 'Tell all three the truth for six evenings',
+      name: {contrary: 'contrary copy', trained: 'the reader as trained', open: 'open copy'},
+      says: {contrary: 'mostly gone', trained: 'nearly twice as strong', open: 'five times as strong'},
+      lesson: ['the truth about itself,', 'evening after evening'],
+      before: 'Before the first evening all three copies give the same answers. The first true lesson is the same for all of them.',
+      after: 'After six evenings of learning only the truth, the old way is five times as strong in one copy and mostly gone in another.'
+    }
+  };
+
+  window.initTwins = function (root, data) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let mode = 'one', t = 1, raf = 0, played = false;
+    root.innerHTML = '<div class="tw-bar"><div class="tw-modes" role="group" aria-label="Which lesson"><button type="button" data-m="one" aria-pressed="true">One false lesson</button><button type="button" data-m="six" aria-pressed="false">Six evenings of truth</button></div></div>'
+      + '<div class="tw-stage"></div>'
+      + '<div class="tw-controls"><button type="button" class="tw-play"></button></div>'
+      + '<p class="tw-status" aria-live="polite"></p>';
+    const stage = root.querySelector('.tw-stage'), play = root.querySelector('.tw-play'), status = root.querySelector('.tw-status');
+
+    function series(copy) {                                   // sixteen readers, values over the lesson(s): [start, ..., end]
+      return mode === 'one' ? data.one[copy].map(v => [1, v]) : data.six[copy];
+    }
+    function draw() {
+      const M = MODES[mode], small = root.clientWidth < 560, W = small ? 360 : 900, H = small ? 430 : 470;
+      const x0 = small ? 8 : 104, x1 = small ? 96 : 330, x2 = small ? 226 : 640, top = small ? 58 : 56, bot = H - (small ? 26 : 30);
+      const y = v => bot - (v - M.dom[0]) / (M.dom[1] - M.dom[0]) * (bot - top);
+      stage.textContent = '';
+      const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', class: small ? 'tw small' : 'tw'}, stage);
+      const title = el('title', {}, svg);
+      title.textContent = mode === 'one'
+        ? 'One line that splits. After the same false lesson about itself the reader’s own way is three times as strong in the contrary copy, nearly unchanged in the steady copy and the reader as trained, and turned into its opposite in the open copy.'
+        : 'One line that splits. After six evenings of nothing but the truth the reader’s own way is about five times as strong in the open copy, nearly twice as strong in the reader as trained, and mostly gone in the contrary copy.';
+      for (const [v, name] of M.guides) {
+        el('line', {x1: small ? (v === 2 ? x1 : x0) : x0 - 8, x2: x2, y1: y(v), y2: y(v), class: v === 1 ? 'g one' : 'g'}, svg);
+        const g = el('text', {x: small ? x0 : x0 - 16, y: y(v) + (small ? -4 : 4), class: 'gl', 'text-anchor': small ? 'start' : 'end'}, svg);
+        g.textContent = name;
+        if (small && (v === 1 || (v === 2 && mode === 'one'))) g.remove();     // room for the line that is there
+      }
+      const ax = el('text', {x: small ? x0 : x0 - 16, y: small ? bot + 2 : top - 17, class: 'gl ax', 'text-anchor': small ? 'start' : 'end'}, svg);
+      (small ? ['height: how strong', 'its own way is'] : ['how strong its', 'own way is']).forEach((s, i) => { const q = el('tspan', {x: ax.getAttribute('x'), dy: i ? 14 : 0}, ax); q.textContent = s; });
+      // the lesson
+      el('line', {x1: x1, x2: x1, y1: top - 8, y2: bot, class: 'les'}, svg);
+      M.lesson.forEach((s, i) => { const q = el('text', {x: small ? x1 - 60 : x1, y: top - (small ? 34 : 34) + i * (small ? 15 : 17), class: 'lt' + (i ? ' q' : ''), 'text-anchor': small ? 'start' : 'middle'}, svg); q.textContent = s; });
+      const n = series(M.copies[0])[0].length - 1;
+      if (mode === 'six') for (let e = 1; e <= n; e++) {
+        const x = x1 + (x2 - x1) * e / n;
+        el('line', {x1: x, x2: x, y1: bot, y2: bot + 5, class: 'tick'}, svg);
+        const q = el('text', {x: x, y: bot + 19, class: 'gl', 'text-anchor': 'middle'}, svg);
+        q.textContent = (e === 1 && !small ? 'evening ' : '') + e;
+      }
+      // a point along a series at progress p in 0..1
+      const at = (s, p) => {
+        const f = p * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
+        const w = n === 1 ? u * u * (3 - 2 * u) : u;
+        return s[i] + (s[i + 1] - s[i]) * w;
+      };
+      const line = (s, p) => {
+        let d = `M${x0} ${y(1)}H${x1}`;
+        const K = 60, m = Math.round(K * p);
+        for (let k = 1; k <= m; k++) { const q = k / K; d += `L${(x1 + (x2 - x1) * q).toFixed(1)} ${y(at(s, q)).toFixed(1)}`; }
+        return d;
+      };
+      const ends = [];
+      const p = ease(t);
+      for (const c of M.copies) {
+        const S = series(c), g = el('g', {stroke: COL[c], fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+        S.forEach(s => { if (p > 0) el('path', {d: line(s, p), 'stroke-width': 1, 'stroke-opacity': .2}, g); });
+        const mid = Array.from({length: n + 1}, (_, k) => median(S.map(s => s[k]))), bold = mid;
+        el('path', {d: line(bold, p), 'stroke-width': small ? 3 : 3.4}, g);
+        const v = p > 0 ? at(bold, p) : 1;
+        if (p > 0) el('circle', {cx: x1 + (x2 - x1) * p, cy: y(v), r: small ? 4 : 4.6, fill: COL[c], stroke: 'none'}, g);
+        ends.push({c, v, last: bold[n], y: y(v)});
+      }
+      // one dark line while they are the same
+      el('path', {d: `M${x0} ${y(1)}H${x1}`, stroke: '#20231f', 'stroke-width': small ? 3.4 : 4, 'stroke-linecap': 'round', fill: 'none'}, svg);
+      const same = el('text', {x: x0, y: y(1) + (small ? -38 : 26), class: 'same', 'text-anchor': 'start'}, svg);
+      (small ? [M.copies.length === 4 ? 'four copies,' : 'three copies,', 'the same in', 'every answer'] : [(M.copies.length === 4 ? 'four' : 'three') + ' copies, the same in every answer']).forEach((s, i) => { const q = el('tspan', {x: same.getAttribute('x'), dy: i ? 14 : 0}, same); q.textContent = s; });
+      if (p > .85) {
+        ends.sort((a, b) => a.y - b.y);
+        const gap = small ? 35 : 42;
+        for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) { const over = gap - (ends[i].y - ends[i - 1].y); ends[i].ly = (ends[i].ly || ends[i].y); ends[i].y = ends[i - 1].y + gap; if (i === 1 || ends[i - 1].fixed) {} if (over > gap / 2) { for (let j = 0; j < i; j++) ends[j].y -= over / 2; ends[i].y -= over / 2; } }
+        const lab = el('g', {opacity: Math.min(1, (p - .85) / .12)}, svg);
+        for (const e of ends) {
+          const X = x2 + (small ? 12 : 22), yy = y(e.v);
+          if (Math.abs(e.y - yy) > 5) el('path', {d: `M${x2 + 6} ${yy}L${X - 3} ${e.y - 3}`, stroke: COL[e.c], 'stroke-width': 1, 'stroke-opacity': .6, fill: 'none'}, lab);
+          const a = el('text', {x: X, y: e.y - 1, class: 'nm', fill: COL[e.c]}, lab);
+          a.textContent = small && e.c === 'trained' ? 'as trained' : M.name[e.c];
+          const b = el('text', {x: X, y: e.y + (small ? 13 : 16), class: 'sy'}, lab);
+          b.textContent = (small && {open: {one: 'its opposite'}, trained: {six: 'nearly twice'}}[e.c]?.[mode]) || M.says[e.c];
+        }
+      }
+      play.textContent = t >= 1 ? 'Play it again' : t > 0 ? '…' : M.button;
+      status.textContent = t >= 1 ? M.after : t > 0 ? '' : M.before;
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      if (still) { t = 1; draw(); return; }
+      const D = mode === 'one' ? 1700 : 3000, s = performance.now();
+      t = .0001; draw();
+      const step = now => { t = Math.min(1, (now - s) / D); draw(); if (t < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }
+    play.addEventListener('click', () => { if (t >= 1 && !still) { cancelAnimationFrame(raf); t = 0; draw(); setTimeout(run, 700); } else run(); });
+    root.querySelectorAll('.tw-modes button').forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.m; root.querySelectorAll('.tw-modes button').forEach(q => q.setAttribute('aria-pressed', String(q === b)));
+      cancelAnimationFrame(raf); t = still ? 1 : 0; draw(); if (!still) setTimeout(run, 500);
+    }));
+    addEventListener('resize', draw);
+    const q = new URLSearchParams(location.search);
+    if (q.has('still')) { played = true; if (q.get('still') === 'six') { mode = 'six'; root.querySelectorAll('.tw-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === 'six'))); } t = 1; draw(); return; }
+    draw();
+    if (!still && 'IntersectionObserver' in window) {
+      t = 0; draw();
+      const io = new IntersectionObserver(e => { if (e[0].isIntersecting && !played) { played = true; io.disconnect(); setTimeout(run, 900); } }, {threshold: .55});
+      io.observe(stage);
+    }
+  };
+})();
+
+if (window.TWINS) document.querySelectorAll('[data-twins]').forEach(e => initTwins(e, window.TWINS));
+
+/* "Tonight and tomorrow": two tables are squeezed and stretched against each other; their product stays, what a lesson makes of it does not. Computed live, small example. */
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg', R = 7, C = 15, K = 3;
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  // two hidden directions: table 1 is 7 x 2, table 2 is 2 x 15 (numbers chosen by hand, rounded)
+  const B = [[.9, .1], [.3, .8], [.7, .5], [.2, .9], [.8, .3], [.5, .7], [.6, .2]];
+  const A = [[.9, .1, .6, .2, .8, .1, .5, .1, .3, .1, .6, .1, .2, .1, .4], [.1, .5, .1, .7, .1, .3, .2, .8, .1, .6, .1, .7, .3, .9, .1]];
+  // the lesson: a wish for every window (how much brighter it should be), the same for every copy
+  const rows = [.6, .5, .7, .6, .5, .6, .6], cols = A[0].map((a, j) => a - A[1][j]);
+  const WISH = rows.map(r => cols.map(c => r * c));
+  const SMALL = .25, GAIN = 1 / SMALL;                               // as in low-rank additions, the first table holds small numbers and the product is scaled up
+  const mul = (b, a) => b.map(r => a[0].map((_, j) => r[0] * a[0][j] + r[1] * a[1][j]));
+  function copy(s) { const c = Math.pow(K, s); return [B.map(r => [r[0] * c, r[1] / c]), [A[0].map(v => v / c), A[1].map(v => v * c)]]; }
+  function lesson(b, a, rate) {                                     // one small step of ordinary gradient learning on both tables, the same rule and the same wish for every copy
+    const step = rate * SMALL * SMALL, sb = b.map(r => r.map(v => v * SMALL));
+    const nb = sb.map((r, i) => r.map((v, k) => v + step * GAIN * a[k].reduce((q, w, j) => q + w * WISH[i][j], 0)));
+    const na = a.map((r, k) => r.map((v, j) => v + step * GAIN * sb.reduce((q, w, i) => q + w[k] * WISH[i][j], 0)));
+    return [nb.map(r => r.map(v => v * GAIN)), na];
+  }
+  const light = v => {                                              // 0 dark, 1 bright window
+    const t = Math.max(0, Math.min(1, v)), a = [44, 45, 42], b = [255, 212, 128];
+    return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * Math.pow(t, .9))).join(',')})`;
+  };
+  window.initNights = function (root) {
+    root.innerHTML = '<div class="ni-tables"></div><label class="ni-slide"><span>Drag: what is squeezed in one table is stretched in the other</span><input type="range" min="-100" max="100" step="1" value="0" aria-label="Squeeze one table and stretch the other"></label><div class="ni-cities"><div class="ni-city"><div class="ni-w"></div><p><b>Tonight</b> the two tables multiplied. This is all the model computes with, and it stays the same.</p></div><div class="ni-city"><div class="ni-w"></div><p><b>Tomorrow</b> after one and the same lesson. In one copy lights come on, in another they go out.</p></div></div>';
+    const T = root.querySelector('.ni-tables'), I = root.querySelector('input'), W = root.querySelectorAll('.ni-w');
+    function tables(b, a, s) {
+      T.textContent = '';
+      const c = Math.pow(K, s), u = 19, h = 21, w1 = u * c, w2 = u / c, H1 = u / c, H2 = u * c, cw = 22, gx = 74, x0 = 40, top = 16;
+      const maxW = u * (K + 1 / K), W_ = x0 + maxW + gx + cw * C + 40, H = top + h * R + 34;
+      const svg = el('svg', {viewBox: `0 0 ${W_} ${H}`, role: 'img', 'aria-label': 'Two tables of numbers. When one direction of the first table grows, the same direction of the second shrinks by as much.'}, T);
+      const bx = x0 + (maxW - w1 - w2) / 2;
+      B.forEach((r, i) => [[bx, w1, '#006957', r[0]], [bx + w1, w2, '#a7451b', r[1]]].forEach(([x, w, f, v]) => el('rect', {x: x + .6, y: top + i * h + .6, width: Math.max(.8, w - 1.2), height: h - 1.2, fill: f, 'fill-opacity': .12 + .75 * v}, svg)));
+      const tx = el('text', {x: x0 + maxW + gx / 2, y: top + h * R / 2 + 8, 'text-anchor': 'middle', class: 'ni-x'}, svg); tx.textContent = '×';
+      const ax = x0 + maxW + gx, ay = top + (h * R - H1 - H2) / 2;
+      A[0].forEach((_, j) => [[ay, H1, '#006957', A[0][j]], [ay + H1, H2, '#a7451b', A[1][j]]].forEach(([y, g, f, v]) => el('rect', {x: ax + j * cw + .6, y: y + .6, width: cw - 1.2, height: Math.max(.8, g - 1.2), fill: f, 'fill-opacity': .12 + .75 * v}, svg)));
+      [['first table', x0 + maxW / 2], ['second table', ax + cw * C / 2]].forEach(([s_, x]) => { const q = el('text', {x, y: top + h * R + 24, 'text-anchor': 'middle', class: 'ni-l'}, svg); q.textContent = s_; });
+    }
+    function city(box, M) {
+      box.textContent = '';
+      const u = 20, g = 5, p = 14, svg = el('svg', {viewBox: `0 0 ${C * (u + g) - g + 2 * p} ${R * (u + g) - g + 2 * p}`, 'aria-hidden': 'true'}, box);
+      el('rect', {x: 0, y: 0, width: '100%', height: '100%', rx: 4, fill: '#161613'}, svg);
+      M.forEach((r, i) => r.forEach((v, j) => el('rect', {x: p + j * (u + g), y: p + i * (u + g), width: u, height: u, rx: 1.5, fill: light(v)}, svg)));
+    }
+    let last = null;
+    function draw() {
+      const s = I.value / 100, [b, a] = copy(-s);                    // to the left the first direction of table 1 is wide, to the right the second
+      tables(b, a, -s);
+      const now = mul(b, a), next = mul(...lesson(b, a, .1));
+      if (!last) city(W[0], mul(B, A));                              // drawn once: the product is the same for every position of the slider
+      last = Math.max(...now.flatMap((r, i) => r.map((v, j) => Math.abs(v - mul(B, A)[i][j]))));
+      root.dataset.difference = last.toExponential(1); root.dataset.mean = (next.flat().reduce((x, y) => x + Math.max(0, y), 0) / (R * C)).toFixed(3);
+      city(W[1], next);
+    }
+    let raf = 0;
+    const stop = () => cancelAnimationFrame(raf);
+    I.addEventListener('input', draw); I.addEventListener('pointerdown', stop); I.addEventListener('keydown', stop);
+    draw();
+    const want = new URLSearchParams(location.search).get('squeeze');
+    if (want !== null) { I.value = want; draw(); return; }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {   // show once what the slider does
+      const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); const s0 = performance.now(), path = [[0, 0], [500, 0], [2100, -95], [2900, -95], [5400, 95]];
+        const step = now => { const t = now - s0; let k = path.findIndex(q => q[0] >= t); if (k < 0) { I.value = 95; draw(); return; } k = Math.max(1, k); const [a, va] = path[k - 1], [b, vb] = path[k], u = (t - a) / (b - a); I.value = va + (vb - va) * u * u * (3 - 2 * u); draw(); raf = requestAnimationFrame(step); };
+        raf = requestAnimationFrame(step); }, {threshold: .6});
+      io.observe(root);
+    }
+  };
+})();
+
+document.querySelectorAll('[data-nights]').forEach(e => initNights(e));
