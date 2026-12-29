@@ -593,3 +593,12 @@ details.more .exchange {margin-top:.6rem}
 
 .byline {flex-wrap:wrap;row-gap:.2rem}.byline .orcid {white-space:nowrap}.byline .when {flex-basis:100%;font-weight:400}
 .byline .orcid a, .byline .when a {color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+
+/* Two halves, and where repeated self-change leads: small figures */
+.byline .when a.repo {color:#e39a78}
+.byline .when a.repo:hover {color:#f2b99d}
+.rc-fig .cf-panel p {max-width:15.5rem;margin-inline:auto}
+.rc-four {display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-top:1rem;border-top:1px solid var(--hair)}
+.rc-four .cf-panel h4 {margin:.35rem 0 .1rem}
+.rc-four .cf-svg {max-width:150px;margin:0 auto}
+@media (max-width:700px){.rc-four {grid-template-columns:1fr 1fr;gap:1.5rem 1rem}}
