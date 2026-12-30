@@ -474,7 +474,9 @@ details.more .exchange {margin-top:.6rem}
 .tools-glance .tg-more {margin:.55rem 0 .2rem calc(40px + .7rem);font:400 .88rem/1.6 var(--ui);color:#2f352f}
 .tools-glance .tg-link {margin:.6rem 0 0;font:500 .9rem/1.4 var(--ui)}
 .tools-glance .tg-link a {color:#006957;text-decoration:underline;text-underline-offset:3px}
-@media (min-width:1240px){.tools-glance {margin-right:-9rem}}
+@media (min-width:1240px){.tools-glance {margin-inline:calc(-1*min(4.5rem,4.4vw - .6rem))}}
+footer .visits {color:var(--muted);font-weight:400;font-size:.78rem}
+@media (max-width:560px){footer {flex-wrap:wrap}footer .visits {order:3;flex-basis:100%}}
 @media (max-width:700px){.tools-glance .tg-more {margin-left:0}}
 .tools-glance .tg-tiles li.tg-wide {grid-column:1/-1}
 .tools-glance .tg-date {margin-left:.45rem;font:400 .74rem/1 var(--ui);color:var(--muted);white-space:nowrap}
